@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kinga ya Mwili - Mfumo wa Ulinzi wa Mwili</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+            color: #0f172a;
+            line-height: 1.5;
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* Container kuu */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            padding: 2rem 2rem 2rem 2rem;
+            transition: all 0.2s;
+        }
+
+        /* Kichwa */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #0ea5e9;
+            padding-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #0284c7, #1e3a8a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: inline-block;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #1e293b;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Grid ya sehemu mbili */
+        .immune-dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            flex: 1.2;
+            min-width: 260px;
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .immune-visual {
+            flex: 0.9;
+            min-width: 280px;
+            background: #f8fafc;
+            border-radius: 2rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0369a1;
+            border-left: 7px solid #0ea5e9;
+            padding-left: 1rem;
+        }
+
+        .defense-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .defense-item {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 0.8rem 1.2rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+
+        .defense-item:hover {
+            background: #e0f2fe;
+            transform: scale(1.01);
+            border-color: #38bdf8;
+        }
+
+        .defense-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .defense-title span:first-child {
+            font-size: 1.6rem;
+        }
+
+        .defense-desc {
+            font-size: 0.9rem;
+            color: #334155;
+            margin-top: 0.3rem;
+            padding-left: 2rem;
+        }
+
+        /* SVG kwa ajili ya mchoro */
+        .body-chart {
+            background: #ffffffcc;
+            border-radius: 2rem;
+            padding: 0.5rem;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+            border-radius: 1rem;
+        }
+
+        .btn-fact {
+            background: #0ea5e9;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.7rem 1.4rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-fact:hover {
+            background: #0284c7;
+            transform: scale(0.98);
+        }
+
+        .fact-area {
+            background: #e6f7ff;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 1.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-left: 6px solid #0284c7;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 0.8rem;
+            text-align: center;
+            flex: 1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #334155;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 1.2rem;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🛡️ KINGA YA MWILI 🧬</h1>
+        <p>Mfumo wa ulinzi wa asili | Ngome ya mwili dhidi ya magonjwa</p>
+    </div>
+
+    <div class="immune-dashboard">
+        <!-- Sehemu ya Maelezo ya Kinga -->
+        <div class="info-card">
+            <div class="section-title">🔬 Nguzo za Kinga</div>
+            <div class="defense-list" id="defenseList">
+                <!-- Vitu vya kinga vitajazwa kwa JS -->
+            </div>
+            <button class="btn-fact" id="randomFactBtn">✨ Ukweli wa Kuvutia ✨</button>
+            <div class="fact-area" id="factDisplay">
+                💡 Bonyeza kitufe kupata ukweli wa kisayansi kuhusu kinga ya mwili.
+            </div>
+        </div>
+
+        <!-- Sehemu ya Visual / Mchoro wa Mwili -->
+        <div class="immune-visual">
+            <div class="section-title">🧍 Mfumo wa Ulinzi</div>
+            <div class="body-chart">
+                <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Silhouette ya binadamu -->
+                    <circle cx="150" cy="70" r="28" fill="#FFD966" stroke="#2c3e50" stroke-width="2" />
+                    <!-- Kichwa -->
+                    <path d="M135 100 L165 100 L170 130 L130 130 Z" fill="#F4C542" stroke="#2c3e50" stroke-width="1.5" />
+                    <!-- Shingo na kiwiliwili -->
+                    <rect x="135" y="130" width="30" height="50" rx="10" fill="#F4C542" stroke="#2c3e50" stroke-width="1.5" />
+                    <!-- Torso pana -->
+                    <path d="M115 180 L185 180 L190 260 L110 260 Z" fill="#F5CD7A" stroke="#2c3e50" stroke-width="1.8" />
+                    <!-- Mikono -->
+                    <path d="M115 185 L75 215 L70 225" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round" />
+                    <path d="M185 185 L225 215 L230 225" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round" />
+                    <!-- Miguu -->
+                    <path d="M135 260 L125 320 L115 340" stroke="#2c3e50" stroke-width="7" fill="none" stroke-linecap="round" />
+                    <path d="M165 260 L175 320 L185 340" stroke="#2c3e50" stroke-width="7" fill="none" stroke-linecap="round" />
+
+                    <!-- Alama za kinga: Ngoma ndogo (seli za kinga) -->
+                    <circle cx="145" cy="200" r="9" fill="#ef4444" opacity="0.8" stroke="#b91c1c" stroke-width="1.2" />
+                    <text x="142" y="204" font-size="9" fill="white" font-weight="bold">🛡️</text>
+
+                    <circle cx="165" cy="225" r="7" fill="#3b82f6" opacity="0.8" stroke="#1e3a8a" stroke-width="1" />
+                    <circle cx="125" cy="240" r="6" fill="#10b981" opacity="0.8" stroke="#047857" stroke-width="1" />
+                    <circle cx="170" cy="195" r="8" fill="#f59e0b" opacity="0.8" stroke="#b45309" stroke-width="1" />
+                    <circle cx="135" cy="220" r="5" fill="#ec489a" opacity="0.9" />
+
+                    <!-- Nyota za kinga -->
+                    <polygon points="190,140 194,148 203,150 196,156 198,165 190,160 182,165 184,156 177,150 186,148" fill="#facc15" stroke="#ca8a04" stroke-width="0.8" />
+                    <polygon points="108,142 112,150 121,152 114,158 116,167 108,162 100,167 102,158 95,152 104,150" fill="#facc15" stroke="#ca8a04" stroke-width="0.8" />
+
+                    <!-- Maelezo mafupi -->
+                    <text x="90" y="360" font-size="8" fill="#1e293b" font-weight="bold">Seli za T, B, Makrofagaji</text>
+                    <text x="95" y="372" font-size="7" fill="#475569">Kinga asili na kinga maalum</text>
+                </svg>
+            </div>
+            <div class="stats" id="statsArea">
+                <!-- Takwimu za haraka zitaingizwa na JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sehemu ya Maelezo ya ziada -->
+    <div style="background: #d9f0fc; border-radius: 1.5rem; padding: 1rem; margin-top: 1rem;">
+        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: space-between;">
+            <div><span style="font-size: 2rem;">💪🏽</span> <strong>Kinga asili</strong> (ngozi, kamasi, asidi) + <strong>Kinga maalum</strong> (antibodi, seli za T)</div>
+            <div><span style="font-size: 2rem;">🧫</span> Chanjo huimarisha kumbukumbu ya kinga</div>
+        </div>
+    </div>
+    <footer>
+        © 2025 Mada ya Elimu ya Kinga ya Mwili | Taarifa za kisayansi kwa urahisi | Shauri kwa afya bora
+    </footer>
+</div>
+
+<script>
+    // Data za nguzo za kinga
+    const defenseData = [
+        {
+            icon: "🛡️",
+            title: "Kinga Asili (Innate Immunity)",
+            desc: "Ulinzi wa kuzaliwa nayo: ngozi, kamasi, asidi ya tumbo, na seli za phagocyte. Hushambulia wadudu kwa haraka."
+        },
+        {
+            icon: "🧠",
+            title: "Kinga Maalum (Adaptive Immunity)",
+            desc: "Hujifunza na kukumbuka maadui. Seli za T na B hutengeneza antibodi maalum dhidi ya vimelea."
+        },
+        {
+            icon: "🩸",
+            title: "Antibodi (Immunoglobulini)",
+            desc: "Protini maalum zinazofunga na kuharibu antijeni. Husaidia kukabiliana na virusi na bakteria."
+        },
+        {
+            icon: "⚔️",
+            title: "Seli za T (T-Lymphocytes)",
+            desc: "Zinagundua na kuua seli zilizoambukizwa; pia husaidia seli nyingine za kinga kufanya kazi vizuri."
+        },
+        {
+            icon: "🧪",
+            title: "Chanjo (Vaccines)",
+            desc: "Huchochea mwili kutengeneza kumbukumbu ya kinga bila kusababisha ugonjwa. Kinga ya kikundi."
+        }
+    ];
+
+    // Mkusanyiko wa Ukweli wa kuvutia
+    const funFacts = [
+        "💡 Mwili wako hutengeneza takriban seli milioni 100 za kinga kila siku!",
+        "🧬 Kinga maalum ina uwezo wa kukumbuka maadui kwa miongo kadhaa baada ya kuambukizwa au chanjo.",
+        "🩺 Homoni za mfadhaiko (cortisol) zinaweza kudhoofisha kinga ya mwili, ndiyo maana usingizi na kupumzika ni muhimu.",
+        "🌡i Homama ni ishara kwamba mfumo wa kinga unapambana na wadudu - joto huua baadhi ya vijasumu.",
+        "🥦 Lishe bora yenye Vitamini C, D, zinki na antioksidanti husaidia kuimarisha kinga.",
+        "🦠 Zaidi ya asilimia 70 ya seli za kinga ziko katika mfumo wa usagaji chakula (gut-associated lymphoid tissue).",
+        "🧫 Seli za NK (Natural Killer) zinaweza kugundua na kuondoa seli za saratani kabla hazijasambaa.",
+        "🤱 Mtoto hupata kinga ya kwanza kutoka kwa maziwa ya mama (kingamwili za IgA)."
+    ];
+
+    // Jaza orodha ya nguzo za kinga
+    function buildDefenseList() {
+        const container = document.getElementById("defenseList");
+        if (!container) return;
+        container.innerHTML = "";
+        defenseData.forEach(item => {
+            const defenseDiv = document.createElement("div");
+            defenseDiv.className = "defense-item";
+            defenseDiv.innerHTML = `
+                <div class="defense-title">
+                    <span>${item.icon}</span>
+                    <span>${item.title}</span>
+                </div>
+                <div class="defense-desc">${item.desc}</div>
+            `;
+            // Ongeza tooltip kidogo au click ili kuonyesha ukweli
+            defenseDiv.addEventListener("click", () => {
+                const msg = `🔍 ${item.title}: ${item.desc.substring(0, 100)}...`;
+                const factDiv = document.getElementById("factDisplay");
+                if (factDiv) {
+                    factDiv.innerHTML = `✨ <strong>${item.title}</strong><br>${item.desc}`;
+                    factDiv.style.background = "#fff7ed";
+                    setTimeout(() => {
+                        factDiv.style.background = "#e6f7ff";
+                    }, 600);
+                } else {
+                    alert(msg);
+                }
+            });
+            container.appendChild(defenseDiv);
+        });
+    }
+
+    // Jaza takwimu za haraka kwenye stats area
+    function buildStats() {
+        const statsContainer = document.getElementById("statsArea");
+        if (!statsContainer) return;
+        statsContainer.innerHTML = `
+            <div class="stat-card"><div class="stat-number">70-80%</div><div class="stat-label">Seli za kinga tumboni</div></div>
+            <div class="stat-card"><div class="stat-number">1-2 L</div><div class="stat-label">Linfa (lymph) mwilini</div></div>
+            <div class="stat-card"><div class="stat-number">~500M</div><div class="stat-label">Antibodi kwa sekunde</div></div>
+        `;
+    }
+
+    // Onyesha ukweli wa kuvutia random
+    function showRandomFact() {
+        const randomIndex = Math.floor(Math.random() * funFacts.length);
+        const fact = funFacts[randomIndex];
+        const factDiv = document.getElementById("factDisplay");
+        if (factDiv) {
+            factDiv.innerHTML = `🧠 <strong>Ukweli:</strong> ${fact}`;
+            // Furahisha kidogo
+            factDiv.style.transition = "0.2s";
+            factDiv.style.transform = "scale(1.01)";
+            setTimeout(() => {
+                factDiv.style.transform = "scale(1)";
+            }, 300);
+        }
+    }
+
+    // Ukweli wa awali na usikilizaji wa button
+    function initRandomButton() {
+        const btn = document.getElementById("randomFactBtn");
+        if (btn) {
+            btn.addEventListener("click", showRandomFact);
+        }
+        // Onyesha ukweli wa kwanza kwa utangulizi mzuri
+        const firstFact = funFacts[0];
+        const factDiv = document.getElementById("factDisplay");
+        if (factDiv && firstFact) {
+            factDiv.innerHTML = `💡 <strong>Ukweli:</strong> ${firstFact}`;
+        }
+    }
+
+    // Weka pia interaktiviti kwenye seli za mchoro - kuelezea
+    function addSVGInteractions() {
+        // Kurahisisha: tunachukua mchoro mzima na kutoa maelezo kwa kugusa seli za duara
+        const svgElement = document.querySelector("svg");
+        if (!svgElement) return;
+        // Tunaweza kuongeza maelezo ya ziada kwa kuweka title kwenye vikundi, lakini badala yake tufanye hivyo
+        const circles = svgElement.querySelectorAll("circle");
+        circles.forEach((circle, idx) => {
+            // Usiingilie duara la kichwa au sura kuu, lakini tuweke maelezo ya seli za kinga
+            if (circle.getAttribute("fill") === "#ef4444" || circle.getAttribute("fill") === "#3b82f6" || circle.getAttribute("fill") === "#10b981" || circle.getAttribute("fill") === "#f59e0b" || circle.getAttribute("fill") === "#ec489a") {
+                let msg = "";
+                if (circle.getAttribute("fill") === "#ef4444") msg = "Seli nyekundu: Seli za kinga (makrofagaji) hula vimelea!";
+                else if (circle.getAttribute("fill") === "#3b82f6") msg = "Seli za T helper: Zinaongoza mashambulizi ya kinga.";
+                else if (circle.getAttribute("fill") === "#10b981") msg = "Seli za B: Hutengeneza antibodi.";
+                else if (circle.getAttribute("fill") === "#f59e0b") msg = "Seli za dendritic: Hutoa taarifa kwa seli nyingine za kinga.";
+                else msg = "Seli za kinga maalum zinatambua na kuharibu tishio.";
+                circle.setAttribute("cursor", "pointer");
+                circle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const factDiv = document.getElementById("factDisplay");
+                    if (factDiv) {
+                        factDiv.innerHTML = `🧬 <strong>Seli maalum:</strong> ${msg}`;
+                        factDiv.style.background = "#d9f0fc";
+                        setTimeout(() => {
+                            factDiv.style.background = "#e6f7ff";
+                        }, 1000);
+                    } else {
+                        alert(msg);
+                    }
+                });
+                // Tooltip kwa title
+                const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+                title.textContent = msg;
+                circle.appendChild(title);
+            }
+        });
+        // Ngoma ya nyota (kinga)
+        const polygons = svgElement.querySelectorAll("polygon");
+        polygons.forEach(poly => {
+            poly.setAttribute("cursor", "pointer");
+            poly.addEventListener("click", () => {
+                const factDiv = document.getElementById("factDisplay");
+                if (factDiv) factDiv.innerHTML = "✨ Alama za kinga: Mfumo wa ulinzi unafanya kazi 24/7 kukukinga dhidi ya magonjwa!";
+            });
+        });
+    }
+
+    // Ongeza taarifa za ziada za kinga kwa mwili wote (responsive)
+    function extraTips() {
+        // Hakuna haja ya kufanya mengi, lakini tunaweza kuongeza mwisho
+        console.log("Kinga ya mwili imewashwa!");
+    }
+
+    // Initialize all functions
+    function init() {
+        buildDefenseList();
+        buildStats();
+        initRandomButton();
+        addSVGInteractions();
+        extraTips();
+
+        // Ikiwa kuna error lolote la kuhakikisha kuwa kwenye simu inaonekana vizuri
+        const style = document.createElement('style');
+        style.textContent = `
+            .defense-item { cursor: pointer; transition: 0.1s; }
+            .defense-item:active { background: #cbd5e1; }
+            .btn-fact:active { transform: scale(0.96); }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // Run after DOM fully loaded
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+</script>
+</body>
+</html>
